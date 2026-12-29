@@ -124,18 +124,7 @@ Inkwell has no account system, analytics service, or separate application backen
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Web page editor"] --> B["Inkwell content script"]
-    B --> C["Extension service worker"]
-    C --> D["Reusable Gemini client"]
-    D --> E["Google Gemini API"]
-    E --> D
-    D --> F["Exact-text suggestion anchoring"]
-    F --> C
-    C --> B
-    B --> G["Review cards and inline highlights"]
-```
+![Inkwell architecture showing the request from the web editor through the content script and service worker to Gemini, and the structured response through suggestion matching and the review panel back to the editor](docs/images/architecture.png)
 
 The model returns structured suggestions with exact source text, a replacement, a category, and a short explanation. Inkwell anchors those suggestions against the original text before displaying them. It checks that the source text still matches before applying an edit.
 
