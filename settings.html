@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inkwell Settings</title>
+  <link rel="stylesheet" href="settings.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-icon" aria-hidden="true">i</div>
+      <div class="brand-text"><h1>Inkwell<span>.</span></h1><p>Write well, wherever you write.</p></div>
+      <button id="open-options" class="icon-button" title="Open settings in a tab" aria-label="Open settings in a tab">↗</button>
+    </header>
+
+    <section class="connection" aria-labelledby="connection-heading">
+      <div class="section-header">
+        <div><h2 id="connection-heading">Gemini connection</h2><p>Use your own Google AI API key.</p></div>
+        <span class="status" id="connection-status"><i></i> Not set up</span>
+      </div>
+      <form id="connection-form">
+        <label for="api-key">API key</label>
+        <div class="input-wrap">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your Gemini API key">
+          <button id="reveal" type="button" aria-label="Show API key">Show</button>
+        </div>
+        <p class="help">Get your key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a></p>
+        <label for="model">Gemini model</label>
+        <input id="model" type="text" list="model-options" autocomplete="off" spellcheck="false" required>
+        <datalist id="model-options">
+          <option value="gemini-3.5-flash-lite"></option>
+          <option value="gemini-3.8-flash"></option>
+          <option value="gemini-3.1-flash-lite"></option>
+          <option value="gemini-3-flash-preview"></option>
+        </datalist>
+        <div class="actions"><button type="submit" class="primary" id="save">Save settings</button><button type="button" class="secondary" id="test">Test connection</button></div>
+        <p id="message" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="preferences" aria-labelledby="preferences-heading">
+      <h2 id="preferences-heading">Writing preferences</h2>
+      <label class="preference">
+        <div><strong>Writing assistance</strong><small>Show Inkwell when you edit a text field.</small></div>
+        <input type="checkbox" id="enabled" class="switch" checked>
+      </label>
+      <label class="preference">
+        <div><strong>Check as I type</strong><small>Automatically review text after you pause.</small></div>
+        <input type="checkbox" id="auto-check" class="switch">
+      </label>
+      <label class="preference" id="site-row" hidden>
+        <div><strong>Pause on this site</strong><small id="current-site"></small></div>
+        <input type="checkbox" id="paused-site" class="switch">
+      </label>
+      <div class="blocked-sites" id="blocked-sites" hidden><h3>Paused websites</h3><div id="site-list"></div></div>
+    </section>
+
+    <section class="tip">
+      <span class="tip-symbol" aria-hidden="true">✦</span>
+      <div><strong>Ready when you are.</strong><p>Focus a text field and click the Inkwell icon, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>.</p></div>
+    </section>
+    <footer>Your key stays in this browser. Text is sent to Gemini when you check or rewrite it.</footer>
+  </main>
+</body>
+</html>

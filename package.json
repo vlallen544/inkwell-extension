@@ -1,0 +1,9 @@
+{
+  "name": "inkwell-writing-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check background.js && node --check core/gemini.js && node --check core/suggestions.js && node --check editor.js && node --check content.js && node --check settings.js"
+  }
+}
